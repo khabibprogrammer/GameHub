@@ -1,0 +1,102 @@
+/* signin.css — alohida CSS fayl */
+/* Saqlang va HTML-ga quyidagicha ulang:
+   <link rel="stylesheet" href="signin.css">
+*/
+
+:root{
+  --bg: #f2f6fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent-1: #6c63ff;
+  --accent-2: #22c1c3;
+  --primary: #0f172a;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(15,23,42,0.08);
+  --gap: 14px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Page center */
+html,body{height:100%;margin:0;background:var(--bg);-webkit-font-smoothing:antialiased}
+.center{min-height:100%;display:grid;place-items:center;padding:28px}
+
+/* Card */
+.signin-card{
+  width:100%;
+  max-width:900px;
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), var(--card));
+  border-radius:calc(var(--radius) + 4px);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+/* Left visual panel */
+.visual{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:36px;
+  background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+  color:white;
+}
+.visual-inner{max-width:360px;text-align:center}
+.visual-inner h2{margin:0;font-size:28px;letter-spacing:0.4px}
+.visual-inner p{margin:8px 0 0;color:rgba(255,255,255,0.9)}
+
+/* Form panel */
+.form-wrap{padding:28px 30px;background:transparent}
+.form-wrap h1{margin:0 0 12px;font-size:20px;color:var(--primary)}
+label{display:block;font-size:13px;color:var(--muted);margin-top:10px;margin-bottom:6px}
+.field{display:flex;align-items:center;background:#fbfdff;border:1px solid #e6eef8;padding:10px 12px;border-radius:10px}
+.field input{border:0;background:transparent;outline:none;width:100%;font-size:15px;color:var(--primary);padding:6px 0}
+
+/* inline field with small button */
+.field-inline{gap:8px}
+.btn-small{
+  background:transparent;border:0;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--primary);
+  border:1px solid rgba(15,23,42,0.06);
+}
+
+/* meta row */
+.meta{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.remember{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.forgot{font-size:13px;color:var(--accent-1);text-decoration:none}
+
+/* Buttons */
+.btn-primary{
+  margin-top:14px;
+  width:100%;
+  padding:10px 12px;
+  background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  color:white;border:0;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;
+  box-shadow:0 8px 20px rgba(108,99,255,0.18);
+}
+.btn-social{
+  margin-top:10px;
+  width:100%;
+  padding:10px;
+  background:transparent;
+  color:var(--primary);
+  border:1px solid rgba(15,23,42,0.06);
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* Divider */
+.divider{display:flex;align-items:center;gap:12px;margin-top:12px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#e9f0fb,transparent)}
+.divider span{font-size:13px;color:var(--muted);padding:0 8px}
+
+/* Signup footer */
+.signup{margin-top:14px;font-size:13px;color:var(--muted)}
+.signup a{color:var(--accent-1);text-decoration:none}
+
+/* Responsive */
+@media (max-width:880px){
+  .signin-card{grid-template-columns:1fr;max-width:420px}
+  .visual{padding:22px}
+  .form-wrap{padding:22px}
+}

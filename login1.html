@@ -1,0 +1,191 @@
+<!-- filename: login.html -->
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GameHub — Saytga kirish</title>
+
+  <style>
+    /* ===== Reset & base ===== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#0f172a 0%, #1e293b 100%);
+      color:#f8fafc;
+      -webkit-font-smoothing:antialiased;
+      display:grid;
+      place-items:center;
+      padding:32px;
+    }
+
+    /* ===== Card ===== */
+    .login-wrap{
+      width:100%;
+      max-width:420px;
+      background: #1e293b;
+      border-radius:16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .brand {
+      padding:28px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      border-bottom:1px solid rgba(248,250,252,0.1);
+    }
+    .logo {
+      width:56px;height:56px;border-radius:10px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg,#16a34a,#22c55e);
+      color:white;font-weight:700;font-size:20px;
+      box-shadow:0 6px 18px rgba(16,185,129,0.3);
+    }
+    .brand h1{font-size:18px;margin:0;color:#f8fafc}
+    .brand p{margin:0;font-size:13px;color:#94a3b8}
+
+    /* ===== Form ===== */
+    .card-body{padding:22px 26px 30px}
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:#94a3b8;margin-bottom:6px}
+    .input{
+      display:flex;align-items:center;gap:8px;
+      background:#0f172a;border:1px solid #334155;padding:10px 12px;border-radius:10px;
+    }
+    input[type="text"], input[type="password"], input[type="email"]{
+      border:0;background:transparent;outline:none;width:100%;
+      font-size:15px;color:#f8fafc;
+    }
+
+    .row{display:flex;gap:12px}
+    .half{flex:1}
+
+    .actions{
+      margin-top:6px;display:flex;align-items:center;justify-content:space-between;
+    }
+    .btn{
+      background:#16a34a;color:white;padding:10px 14px;border-radius:10px;border:0;font-weight:600;
+      cursor:pointer;font-size:15px;
+      box-shadow:0 6px 18px rgba(16,185,129,0.3);
+    }
+    .btn.ghost{background:transparent;color:#16a34a;border:1px solid rgba(16,185,129,0.3)}
+
+    .link{font-size:13px;color:#22c55e;text-decoration:none}
+    .muted{font-size:13px;color:#94a3b8}
+
+    .or {
+      margin:16px 0;display:flex;align-items:center;gap:12px;font-size:13px;color:#94a3b8;
+    }
+    .or::before, .or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#334155,transparent)}
+
+    /* ===== Footer ===== */
+    .signup{
+      padding:14px;border-top:1px solid rgba(248,250,252,0.1);text-align:center;font-size:14px;
+      background:linear-gradient(180deg, rgba(16,185,129,0.03), transparent);
+      color:#f8fafc;
+    }
+
+    /* ===== Small screens ===== */
+    @media (max-width:460px){
+      .login-wrap{border-radius:12px;margin:8px}
+      .brand{padding:18px}
+      .card-body{padding:18px}
+    }
+
+    /* ===== Tiny focus styling ===== */
+    input:focus{outline:2px solid rgba(16,185,129,0.3);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <main class="login-wrap" role="main" aria-labelledby="login-heading">
+    <header class="brand">
+      <div class="logo" aria-hidden="true">G</div>
+      <div>
+        <h1 id="login-heading">GameHub</h1>
+        <p>Hisobingizga xavfsiz kirish</p>
+      </div>
+    </header>
+
+    <section class="card-body" aria-labelledby="form-title">
+      <h2 id="form-title" style="margin:0 0 12px;font-size:16px">Kirish</h2>
+
+      <form id="loginForm" action="#" method="POST" autocomplete="on" novalidate>
+        <div>
+          <label for="identifier">Elektron pochta yoki foydalanuvchi</label>
+          <div class="input">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM2 20c0-3.31 4.69-6 10-6s10 2.69 10 6v1H2v-1z" fill="#94a3b8"/>
+            </svg>
+            <input id="identifier" name="identifier" type="text" autocomplete="username" placeholder="you@example.uz yoki foydalanuvchi" required aria-required="true" />
+          </div>
+        </div>
+
+        <div>
+          <label for="password">Parol</label>
+          <div class="input">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Parolingiz" required minlength="8" aria-required="true" />
+            <button type="button" id="togglePwd" class="btn ghost" aria-pressed="false" title="Parolni koʻrsatish" style="padding:6px 8px;font-weight:500">Koʻrsat</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px">
+            <input type="checkbox" name="remember" style="width:16px;height:16px" />
+            <span class="muted">Eslab qolinsin</span>
+          </label>
+          <a class="link" href="#" onclick="alert('Parolni tiklash uchun server qoʻshimchasi kerak');return false;">Parolni unutdingizmi?</a>
+        </div>
+
+        <div style="margin-top:10px; display:flex; gap:10px;">
+          <button type="submit" class="btn" style="flex:1">Kirish</button>
+          <button type="button" class="btn ghost" onclick="document.getElementById('loginForm').reset()">Tozalash</button>
+        </div>
+
+        <div class="or" aria-hidden="true">yoki</div>
+
+        <button type="button" class="btn ghost" onclick="alert('OAuth yoki tashqi kirish OAuth server orqali sozlanishi kerak')">
+          Google/Facebook bilan kirish
+        </button>
+      </form>
+    </section>
+
+    <footer class="signup">
+      Yangi foydalanuvchi? <a href="#" class="link" onclick="alert('Roʻyxatdan oʻtish sahifasi server bilan kerak');return false;">Roʻyxatdan oʻtish</a>
+    </footer>
+  </main>
+
+  <script>
+    // Password toggle + simple demo validation
+    (function(){
+      const form = document.getElementById('loginForm');
+      const pwd = document.getElementById('password');
+      const toggle = document.getElementById('togglePwd');
+
+      toggle.addEventListener('click', () => {
+        const isHidden = pwd.type === 'password';
+        pwd.type = isHidden ? 'text' : 'password';
+        toggle.textContent = isHidden ? 'Yashirish' : 'Koʻrsat';
+        toggle.setAttribute('aria-pressed', String(isHidden));
+      });
+
+      form.addEventListener('submit', (e) => {
+        if (!form.reportValidity()) return;
+        e.preventDefault();
+        const id = form.identifier.value.trim();
+        const password = form.password.value;
+        if (password.length < 8) {
+          alert('Parol kamida 8 ta belgidan iborat boʻlishi kerak.');
+          return;
+        }
+        alert('Demo: forma yuborildi. Serverga yuborish uchun form[action] ni sozlang.');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+/* gamepass.css — Game Pass promo component */
+
+:root{
+  --bg: #07172a;
+  --card: linear-gradient(180deg,#071824,#07131a);
+  --accent1: #16a34a;
+  --accent2: #22c55e;
+  --muted: #94a3b8;
+  --glass: rgba(255,255,255,0.03);
+  --radius: 12px;
+  --shadow: 0 12px 40px rgba(2,6,23,0.6);
+  --container-padding: 20px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+
+/* page background for demo */
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background: linear-gradient(180deg,#07172a 0%, #0b2030 100%);
+  padding:40px;
+  -webkit-font-smoothing:antialiased;
+  color: #e6eef8;
+}
+
+/* Card */
+.gamepass-card{
+  width:100%;
+  max-width:980px;
+  background:var(--card);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--glass);
+  overflow:hidden;
+}
+
+/* Top badge */
+.gp-badge{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:#022205;
+  font-weight:800;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:12px;
+  letter-spacing:0.6px;
+  margin-bottom:12px;
+}
+
+/* Layout */
+.gp-content{
+  display:grid;
+  grid-template-columns: 1fr 360px;
+  gap:22px;
+  align-items:center;
+}
+
+/* Left column */
+.gp-left h2{
+  margin:0;
+  font-size:28px;
+  letter-spacing:-0.4px;
+}
+.gp-sub{margin:6px 0 14px;color:var(--muted);font-size:14px}
+
+/* Features list */
+.gp-features{
+  list-style: none;
+  padding:0;
+  margin:0 0 18px;
+  display:grid;
+  gap:8px;
+}
+.gp-features li{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  font-size:14px;
+}
+.gp-features li::before{
+  content:"";
+  width:10px;height:10px;border-radius:2px;
+  background:linear-gradient(180deg,var(--accent1),var(--accent2));
+  box-shadow:0 4px 10px rgba(34,197,94,0.12);
+  flex:0 0 auto;
+}
+
+/* CTA row */
+.gp-cta-row{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  margin-bottom:8px;
+}
+.gp-price{display:flex;flex-direction:column;align-items:flex-start}
+.price-small{font-size:12px;color:var(--muted)}
+.price-big{font-size:26px;font-weight:800;margin-top:2px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+  color:inherit;
+  border:0;
+}
+.btn-primary{
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:#031604;
+  box-shadow:0 12px 30px rgba(34,197,94,0.14);
+}
+.btn-ghost{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--muted);
+}
+
+/* Note */
+.gp-note{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* Right column — visuals */
+.gp-right{display:flex;flex-direction:column;gap:12px;align-items:center}
+.device-mock{
+  width:100%;
+  height:180px;
+  border-radius:12px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.03);
+}
+.device-mock img{width:92%;height:auto;border-radius:8px;display:block}
+.device-mock .splash{
+  position:absolute;top:12px;left:12px;
+  background:var(--accent1);color:#022205;padding:6px 8px;border-radius:8px;font-weight:800;font-size:12px;
+  box-shadow:0 8px 20px rgba(16,124,71,0.12);
+}
+
+/* Mini game chips */
+.small-cards{display:flex;gap:8px;width:100%;justify-content:space-between}
+.mini{flex:1;background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;text-align:center;font-size:13px;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:880px){
+  .gp-content{grid-template-columns:1fr;gap:16px}
+  .gp-right{order: -1}
+  .gp-left h2{font-size:22px}
+  .price-big{font-size:22px}
+}

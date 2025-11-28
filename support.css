@@ -1,0 +1,167 @@
+/* Support Page — support.css */
+
+:root {
+  --bg: #0b1220;
+  --panel: #071824;
+  --accent1: #16a34a;
+  --accent2: #22c55e;
+  --text: #e6eef8;
+  --muted: #94a3b8;
+  --radius: 14px;
+  --shadow: 0 12px 35px rgba(0,0,0,0.35);
+  font-family: Inter, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #07172a 0%, #0b1220 100%);
+  color: var(--text);
+}
+
+/* Header */
+.header {
+  padding: 18px 0;
+  background: rgba(0,0,0,0.18);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.nav a {
+  margin-left: 18px;
+  text-decoration: none;
+  color: var(--muted);
+}
+.nav a.active,
+.nav a:hover {
+  color: var(--text);
+}
+
+/* Hero */
+.hero {
+  padding: 55px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin: 0;
+}
+.hero p {
+  color: var(--muted);
+}
+
+/* Support grid */
+.support {
+  padding: 50px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: rgba(255,255,255,0.03);
+  padding: 22px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: var(--shadow);
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.05);
+}
+
+.card h3 {
+  margin: 0 0 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 10px 15px;
+  border-radius: 10px;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* Contact form */
+.contact {
+  padding: 20px 0 70px;
+}
+
+.contact h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.form {
+  display: grid;
+  gap: 15px;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.send-btn {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius);
+  color: #042812;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+}

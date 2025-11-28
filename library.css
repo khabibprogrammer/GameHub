@@ -1,0 +1,158 @@
+/* Library (Kutubxona) — GameHub library.css */
+
+:root {
+  --bg: #0b1220;
+  --panel: #071824;
+  --accent1: #16a34a;
+  --accent2: #22c55e;
+  --text: #e6eef8;
+  --muted: #94a3b8;
+  --radius: 12px;
+  --shadow: 0 12px 35px rgba(0,0,0,0.4);
+
+  font-family: Inter, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #07172a 0%, #0b1220 100%);
+  color: var(--text);
+}
+
+/* Header */
+.header {
+  padding: 18px 0;
+  background: rgba(0,0,0,0.18);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.container {
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 24px;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.nav a {
+  margin-left: 18px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav a.active,
+.nav a:hover {
+  color: var(--text);
+}
+
+/* Hero */
+.hero {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin: 0;
+}
+
+.hero p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* Library list */
+.library {
+  padding: 30px 0 60px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.filter-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Game items */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.game-item {
+  display: grid;
+  grid-template-columns: 180px 1fr 120px;
+  gap: 18px;
+  align-items: center;
+  background: rgba(255,255,255,0.02);
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.thumb {
+  height: 105px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow);
+}
+
+.info h3 {
+  margin: 0 0 6px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.play-btn {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #021307;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .game-item {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .thumb {
+    width: 100%;
+  }
+}

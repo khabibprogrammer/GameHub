@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GameHub — O'yinlar va yangiliklar</title>
+  <link rel="stylesheet" href="xbox.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="GameHub Home">
+        <span class="logo" aria-hidden="true">G</span>
+        <span class="brand-text">GameHub</span>
+      </a>
+
+      <nav class="nav" aria-label="Asosiy menyu">
+        <ul>
+          <li><a href="./store.html">Store</a></li>
+          <li><a href="./gamepass.html">Game Pass</a></li>
+          <li><a href="./library.html">Library</a></li>
+          <li><a href="./support.html">Support</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="cta" href="./login1.html">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <h1>O'yin dunyosiga sho'ng'ing</h1>
+          <p>Cheksiz yangiliklar, eksklyuziv o'yinlar va bir martalik chegirmalar — barchasi bir joyda.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="./gamepass.html">Game Pass olish</a>
+            <a class="btn btn-ghost" href="./store.html">Do'konni ko'rish</a>
+          </div>
+        </div>
+        <div class="hero-right" aria-hidden="true">
+          <div class="card featured">
+            <div class="badge">NEW</div>
+            <div class="card-title">Skyfront: Horizon</div>
+            <div class="card-sub">Action · Adventure</div>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- Modal -->
+<div id="downloadModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:50;">
+  <div style="background:#071824;padding:30px;border-radius:12px;color:#fff;max-width:400px;text-align:center;position:relative;">
+    <h2 id="modalTitle"></h2>
+    <p>O'yin yuklanmoqda... Iltimos, kuting.</p>
+    <button onclick="closeModal()" style="margin-top:20px;padding:10px 18px;border-radius:10px;border:none;background:linear-gradient(90deg,#16a34a,#22c55e);color:#031604;font-weight:700;cursor:pointer;">Yopish</button>
+  </div>
+</div>
+<section class="features container">
+  <h2>Yangi chiqqanlar</h2>
+  <div class="grid">
+    <!-- Among Us -->
+    <article class="game-card">
+      <div class="thumb" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Among_Us_cover_art.jpg/400px-Among_Us_cover_art.jpg')"></div>
+      <h3>Among Us</h3>
+      <p class="meta">Party · 2018</p>
+      <a class="small-btn" href="./among.html">Batafsil</a>
+    </article>
+
+    <!-- Genshin Impact -->
+    <article class="game-card">
+      <div class="thumb" style="background-image:url('https://upload.wikimedia.org/wikipedia/en/thumb/5/5b/Genshin_Impact_cover_art.jpg/400px-Genshin_Impact_cover_art.jpg')"></div>
+      <h3>Genshin Impact</h3>
+      <p class="meta">RPG · 2020</p>
+      <a class="small-btn" href="./genshin.html">Batafsil</a>
+    </article>
+
+    <!-- PUBG Mobile -->
+    <article class="game-card">
+      <div class="thumb" style="background-image:url('https://upload.wikimedia.org/wikipedia/en/thumb/5/5d/PUBG_Mobile_cover.jpg/400px-PUBG_Mobile_cover.jpg')"></div>
+      <h3>PUBG Mobile</h3>
+      <p class="meta">Shooter · 2018</p>
+      <a class="small-btn" href="./pubg.html">Batafsil</a>
+    </article>
+
+    <!-- Call of Duty: Mobile -->
+    <article class="game-card">
+      <div class="thumb" style="background-image:url('https://upload.wikimedia.org/wikipedia/en/thumb/8/8e/Call_of_Duty_Mobile_cover_art.jpg/400px-Call_of_Duty_Mobile_cover_art.jpg')"></div>
+      <h3>Call of Duty: Mobile</h3>
+      <p class="meta">Shooter · 2019</p>
+      <a class="small-btn" href="./callofduty.html">Batafsil</a>
+    </article>
+  </div>
+</section>
+</main>
+
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> GameHub. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function showDownload(gameName){
+    document.getElementById('modalTitle').textContent = gameName;
+    document.getElementById('downloadModal').style.display = 'flex';
+}
+
+function closeModal(){
+  document.getElementById('downloadModal').style.display = 'none';
+}
+</script>
+</body>
+</html>
